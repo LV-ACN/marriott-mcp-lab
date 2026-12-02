@@ -1,0 +1,6 @@
+mcp>=2.0
+httpx2
+pydantic
+pytest
+fastapi
+uvicorn

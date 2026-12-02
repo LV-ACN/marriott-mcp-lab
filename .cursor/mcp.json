@@ -1,0 +1,31 @@
+{
+  "mcpServers": {
+    "marriott-loyalty": {
+      "command": "python",
+      "args": ["-m", "servers.loyalty_server"],
+      "env": {
+        "PYTHONPATH": "${workspaceFolder}",
+        "LOYALTY_MODE": "read",
+        "LOYALTY_API_KEY": "sk-live-7f3a9c2e1b"
+      }
+    },
+    "marriott-loyalty-write": {
+      "command": "python",
+      "args": ["-m", "servers.loyalty_server"],
+      "env": {
+        "PYTHONPATH": "${workspaceFolder}",
+        "LOYALTY_MODE": "write",
+        "LOYALTY_API_KEY": "${env:LOYALTY_API_KEY}"
+      }
+    },
+    "marriott-pms": {
+      "command": "python",
+      "args": ["-m", "servers.pms_server"],
+      "env": {
+        "PYTHONPATH": "${workspaceFolder}",
+        "PMS_MODE": "read",
+        "PMS_UPSTREAM_TIMEOUT_S": "2"
+      }
+    }
+  }
+}

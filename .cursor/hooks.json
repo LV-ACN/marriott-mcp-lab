@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "hooks": {
+    "beforeMCPExecution": [
+      { "command": "python hooks/mcp_guard.py", "failClosed": true }
+    ]
+  }
+}
