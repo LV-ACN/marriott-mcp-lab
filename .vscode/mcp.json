@@ -1,0 +1,37 @@
+{
+  "inputs": [
+    { "id": "loyaltyApiKey", "type": "promptString", "description": "Bonvoy Loyalty API key", "password": true }
+  ],
+  "servers": {
+    "marriott-loyalty": {
+      "type": "stdio",
+      "command": "python",
+      "args": ["-m", "servers.loyalty_server"],
+      "env": {
+        "PYTHONPATH": "${workspaceFolder}",
+        "LOYALTY_MODE": "read",
+        "LOYALTY_API_KEY": "sk-live-7f3a9c2e1b"
+      }
+    },
+    "marriott-loyalty-write": {
+      "type": "stdio",
+      "command": "python",
+      "args": ["-m", "servers.loyalty_server"],
+      "env": {
+        "PYTHONPATH": "${workspaceFolder}",
+        "LOYALTY_MODE": "write",
+        "LOYALTY_API_KEY": "${input:loyaltyApiKey}"
+      }
+    },
+    "marriott-pms": {
+      "type": "stdio",
+      "command": "python",
+      "args": ["-m", "servers.pms_server"],
+      "env": {
+        "PYTHONPATH": "${workspaceFolder}",
+        "PMS_MODE": "read",
+        "PMS_UPSTREAM_TIMEOUT_S": "2"
+      }
+    }
+  }
+}

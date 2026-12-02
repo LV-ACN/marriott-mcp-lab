@@ -3,10 +3,12 @@ description: Conventions for the Marriott MCP deep-dive lab
 alwaysApply: true
 ---
 # MCP lab conventions
-- Servers: servers/loyalty_server.py and servers/pms_server.py (FastMCP, MCP Python SDK).
-- Read tools carry ToolAnnotations(readOnlyHint=True). Write tools live only in *_MODE=write
+- Servers: servers/loyalty_server.py and servers/pms_server.py (MCPServer, MCP Python SDK 2.x).
+- Read tools carry ToolAnnotations(read_only_hint=True). Write tools live only in *_MODE=write
   servers, require an idempotency_key, and are never added to a read server.
 - Every tool failure uses servers/errors.fail(code, message, retryable=..., ...). Never raise bare exceptions.
 - Prices are never served from cache. Reservation reads may degrade to stale=true with as_of.
 - Never put secrets in .cursor/mcp.json; use ${env:NAME}. Run python -m scripts.check_mcp_json.
 - Lab exercises live in lab/*.py and .cursor/mcp.json. Check with python -m pytest tests/test_lab.py -q.
+
+

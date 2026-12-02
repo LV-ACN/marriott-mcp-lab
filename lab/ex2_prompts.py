@@ -4,7 +4,7 @@ The PMS server registers the prompt "extension_offer_prompt", which returns what
 extension_offer(...) returns. Prompts are USER-controlled templates (slash commands in
 Cursor), so they must encode the house rules, not leave them to the model.
 
-Return a list of TWO messages (FastMCP accepts dicts with role and content):
+Return a list of TWO messages (MCPServer accepts dicts with role and content):
   1. {"role": "user", "content": <instructions>} where the instructions
      - address the guest by first name,
      - state the extra nights and the rate formatted with 2 decimals plus currency,
