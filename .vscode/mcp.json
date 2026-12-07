@@ -5,7 +5,7 @@
   "servers": {
     "marriott-loyalty": {
       "type": "stdio",
-      "command": "python",
+      "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
       "args": ["-m", "servers.loyalty_server"],
       "env": {
         "PYTHONPATH": "${workspaceFolder}",
@@ -15,7 +15,7 @@
     },
     "marriott-loyalty-write": {
       "type": "stdio",
-      "command": "python",
+      "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
       "args": ["-m", "servers.loyalty_server"],
       "env": {
         "PYTHONPATH": "${workspaceFolder}",
@@ -25,7 +25,7 @@
     },
     "marriott-pms": {
       "type": "stdio",
-      "command": "python",
+      "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
       "args": ["-m", "servers.pms_server"],
       "env": {
         "PYTHONPATH": "${workspaceFolder}",

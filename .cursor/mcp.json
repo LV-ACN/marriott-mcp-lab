@@ -1,7 +1,7 @@
 {
   "mcpServers": {
     "marriott-loyalty": {
-      "command": "python",
+      "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
       "args": ["-m", "servers.loyalty_server"],
       "env": {
         "PYTHONPATH": "${workspaceFolder}",
@@ -10,7 +10,7 @@
       }
     },
     "marriott-loyalty-write": {
-      "command": "python",
+      "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
       "args": ["-m", "servers.loyalty_server"],
       "env": {
         "PYTHONPATH": "${workspaceFolder}",
@@ -19,7 +19,7 @@
       }
     },
     "marriott-pms": {
-      "command": "python",
+      "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
       "args": ["-m", "servers.pms_server"],
       "env": {
         "PYTHONPATH": "${workspaceFolder}",
